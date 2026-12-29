@@ -10,6 +10,8 @@ export interface SessionUser {
   mustChangePassword: boolean;
   totpEnabled: boolean;
   passkeyOnly: boolean;
+  oauthOnly: boolean;
+  hasPassword: boolean;
   preferences: Record<string, unknown>;
   calendarEnabled: boolean | null;
   calendarWeekStart: 'monday' | 'sunday';
@@ -20,6 +22,8 @@ export interface SessionUser {
 export interface SessionInfo {
   id: string;
   mfaPending: boolean;
+  oauthReauthAt: number | null;
+  oauthReauthProvider: string | null;
 }
 
 // The API key behind an /api/v1 request.
