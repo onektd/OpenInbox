@@ -21,6 +21,7 @@ interface InstanceSettings {
   tracking: 'off' | 'on';
   autoDomains: 'off' | 'on';
   calendarGlobalEnabled: boolean;
+  jmap: 'off' | 'on';
   appUrl: string | null;
   version: string;
   keyRotation: boolean;
@@ -128,6 +129,15 @@ function GeneralSettings() {
             <option value="on">Set them up automatically</option>
           </Select>
         </Field>
+        <Field
+          label="JMAP mail clients"
+          hint="Lets users connect mail apps like Thunderbird or Ltt.rs with app passwords at /.well-known/jmap."
+        >
+          <Select value={s.jmap} onChange={(e) => set('jmap', e.target.value as InstanceSettings['jmap'])}>
+            <option value="off">Off</option>
+            <option value="on">On: allow JMAP clients</option>
+          </Select>
+        </Field>
       </div>
       <div className="flex justify-end border-t border-border px-5 py-3">
         <Button
@@ -148,6 +158,7 @@ function GeneralSettings() {
                   senderLogos: s.senderLogos,
                   tracking: s.tracking,
                   autoDomains: s.autoDomains,
+                  jmap: s.jmap,
                   ...(s.appUrl ? { appUrl: s.appUrl } : {}),
                 });
                 await invalidate(['admin', 'settings'], ['session']);

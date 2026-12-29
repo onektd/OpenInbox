@@ -18,6 +18,7 @@ export interface Session {
   remoteImages: 'block' | 'allow';
   calendarGlobalEnabled: boolean;
   oauthOnly: boolean;
+  jmap: 'off' | 'on';
   user: (SessionUser & { mfaPending: boolean; oauthReauthProvider?: string | null }) | null;
 }
 

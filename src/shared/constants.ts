@@ -36,6 +36,7 @@ export const DEFAULT_SETTINGS = {
   // DNS changes unless the admin asked for that.
   autoDomains: 'off' as AutoDomainsPolicy,
   oauthOnly: 'off' as OAuthOnlyPolicy,
+  jmap: 'off' as JmapPolicy,
 };
 
 export type SpamPolicy = 'spam' | 'reject' | 'off';
@@ -47,6 +48,8 @@ export type RemoteImagesPolicy = 'block' | 'allow';
 export type SenderLogosPolicy = 'off' | 'on';
 // Open and click tracking of all mail people send, for the whole instance.
 export type TrackingPolicy = 'off' | 'on';
+// JMAP mail client access (RFC 8620/8621), for the whole instance.
+export type JmapPolicy = 'off' | 'on';
 
 export const PROVIDER_TYPES = ['resend', 'brevo', 'mailjet', 'cloudflare', 'smtp'] as const;
 export type ProviderType = (typeof PROVIDER_TYPES)[number];
@@ -126,6 +129,9 @@ export const API_SCOPES = ['read', 'send', 'modify'] as const;
 // and only to a phone, when allowing it to connect. A key made by hand never has it.
 export type ApiScope = (typeof API_SCOPES)[number] | 'admin';
 export const API_KEY_PREFIX = 'oik_';
+export const JMAP_PASSWORD_PREFIX = 'oij_';
+export const JMAP_MODES = ['separate', 'unified'] as const;
+export type JmapMode = (typeof JMAP_MODES)[number];
 
 // Cloudflare API token permissions OpenInbox needs. `id` is the permission group ID (from the
 // List permission groups API). `dash` is the short key the dashboard's pre-filled user token link

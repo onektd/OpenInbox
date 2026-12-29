@@ -1,6 +1,6 @@
 // Request validation shared by the Worker (enforced) and the web app (form hints).
 import { z } from 'zod';
-import { API_SCOPES, LABEL_COLORS, PROVIDER_TYPES } from './constants';
+import { API_SCOPES, JMAP_MODES, LABEL_COLORS, PROVIDER_TYPES } from './constants';
 import { isSafeOAuthEndpointUrl } from './oauth';
 import { ACCENT_HEX_RE } from './theme';
 
@@ -165,6 +165,7 @@ export const settingsSchema = z.object({
   senderLogos: z.enum(['off', 'on']).optional(),
   tracking: z.enum(['off', 'on']).optional(),
   autoDomains: z.enum(['off', 'on']).optional(),
+  jmap: z.enum(['off', 'on']).optional(),
   appUrl: z.string().trim().url().max(200).optional(),
 });
 
@@ -305,6 +306,15 @@ export const apiKeySchema = z
     message: 'Enter your password.',
     path: ['password'],
   });
+
+export const jmapPasswordSchema = z.object({
+  password: z.string().min(1, 'Enter your password.').max(256),
+  name: z.string().trim().min(1, 'Name the app password, e.g. Thunderbird on MacBook.').max(60),
+  readOnly: z.boolean().default(false),
+  mailboxIds: z.array(id).max(100).nullable().default(null),
+  mode: z.enum(JMAP_MODES).default('separate'),
+  expiresInDays: z.number().int().min(1).max(3650).nullable().default(null),
+});
 
 // Recipients as "ann@example.com" or { name, address }.
 const recipient = z.union([z.string().trim().min(3).max(254).transform((a) => ({ name: '', address: a })), address]);

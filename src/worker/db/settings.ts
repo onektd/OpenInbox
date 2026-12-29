@@ -1,6 +1,6 @@
 // Instance settings in the key/value `settings` table, with a short per-isolate cache so hot paths
 // (every API request, every inbound message) don't re-read them.
-import { DEFAULT_SETTINGS, type AutoDomainsPolicy, type OAuthOnlyPolicy, type RemoteImagesPolicy, type SenderLogosPolicy, type SpamPolicy, type TrackingPolicy } from '../../shared/constants';
+import { DEFAULT_SETTINGS, type AutoDomainsPolicy, type JmapPolicy, type OAuthOnlyPolicy, type RemoteImagesPolicy, type SenderLogosPolicy, type SpamPolicy, type TrackingPolicy } from '../../shared/constants';
 import { all, run } from './db';
 
 export interface AppSettings {
@@ -28,6 +28,7 @@ export interface AppSettings {
   autoDomains: AutoDomainsPolicy;
   calendarGlobalEnabled: number;
   oauthOnly: OAuthOnlyPolicy;
+  jmap: JmapPolicy;
   keyCheck: string | null; // a known value encrypted at setup, to detect a changed ENCRYPTION_KEY
   keyGeneratedAt: number | null; // set when setup generated ENCRYPTION_KEY instead of the deployer
 }
@@ -57,6 +58,7 @@ const KEYS: Record<keyof AppSettings, string> = {
   autoDomains: 'domains.auto',
   calendarGlobalEnabled: 'calendar_global_enabled',
   oauthOnly: 'auth.oauth_only',
+  jmap: 'mail.jmap',
   keyCheck: 'crypto.key_check',
   keyGeneratedAt: 'crypto.key_generated_at',
 };
@@ -88,6 +90,7 @@ const DEFAULTS: AppSettings = {
   autoDomains: DEFAULT_SETTINGS.autoDomains,
   calendarGlobalEnabled: 1,
   oauthOnly: DEFAULT_SETTINGS.oauthOnly,
+  jmap: DEFAULT_SETTINGS.jmap,
   keyCheck: null,
   keyGeneratedAt: null,
 };

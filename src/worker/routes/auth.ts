@@ -71,6 +71,7 @@ auth.get('/session', async (c) => {
     remoteImages: settings.remoteImages,
     calendarGlobalEnabled: settings.calendarGlobalEnabled === 1,
     oauthOnly: settings.oauthOnly === 'on',
+    jmap: settings.jmap,
     user: user && session ? { ...user, mfaPending: session.mfaPending, oauthReauthProvider: reauthValid ? (session.oauthReauthProvider ?? 'OAuth') : null } : null,
   });
 });
@@ -379,6 +380,7 @@ auth.post('/recover', async (c) => {
   await saveSettings(c.env.DB, { oauthOnly: 'off' });
   // Recovery assumes the account may have been taken over: API keys made before it stop working.
   await c.env.DB.prepare('DELETE FROM api_keys WHERE user_id = ?').bind(owner.id).run();
+  await c.env.DB.prepare('DELETE FROM jmap_passwords WHERE user_id = ?').bind(owner.id).run();
   await audit(c.env.DB, { userId: owner.id, action: 'auth.owner_recovered', ip });
   return c.json({ ok: true });
 });

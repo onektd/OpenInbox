@@ -665,6 +665,7 @@ admin.get('/settings', async (c) => {
     tracking: s.tracking,
     autoDomains: s.autoDomains,
     calendarGlobalEnabled: s.calendarGlobalEnabled === 1,
+    jmap: s.jmap,
     appUrl: s.appUrl,
     version: __APP_VERSION__,
     keyRotation: !!c.env.ENCRYPTION_KEY_PREVIOUS,

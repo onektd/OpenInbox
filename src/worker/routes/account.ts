@@ -21,6 +21,7 @@ import { parseJson } from '../lib/json';
 import { getOrGenerateVapidKeys, notifyUser } from '../services/webpush';
 import { sanitizeRelativePath } from '../../shared/oauth';
 import { assertProviderLinkedToUser, beginOAuthFlow, consumeSessionOAuthReauth, listUserOAuthStatuses, setUserOAuthOnly, unlinkOAuthAccount } from '../services/oauth';
+import { jmapPasswords } from './jmap-passwords';
 
 export const account = new Hono<AppBindings>();
 
@@ -320,6 +321,7 @@ account.delete('/api-keys/:id', async (c) => {
   await audit(c.env.DB, { userId: user.id, action: 'account.api_key_deleted', target: key.prefix, ip: clientIp(c) });
   return c.json({ ok: true });
 });
+
 account.get('/push/vapid-public-key', async (c) => {
   const keys = await getOrGenerateVapidKeys(c.env);
   return c.json({ publicKey: keys.publicKey });
@@ -425,3 +427,5 @@ account.post('/devices/pairing/:id', async (c) => {
   await audit(c.env.DB, { userId: user.id, action: allow ? 'account.device_connected' : 'account.device_denied', target: r.name, details, ip: clientIp(c) });
   return c.json(r);
 });
+
+account.route('/jmap-passwords', jmapPasswords);
