@@ -25,11 +25,20 @@ export interface SessionUser {
   role: Role;
   mustChangePassword: boolean;
   totpEnabled: boolean;
+  passkeyOnly: boolean;
   preferences: Record<string, unknown>;
   calendarEnabled: boolean | null;
   calendarWeekStart: 'monday' | 'sunday';
   calendarTimeFormat: '24h' | '12h';
   caldavEnabled: boolean;
+}
+
+export interface PasskeyInfo {
+  id: number;
+  name: string;
+  createdAt: number;
+  lastUsedAt: number | null;
+  transports: string[];
 }
 
 export interface Label {
