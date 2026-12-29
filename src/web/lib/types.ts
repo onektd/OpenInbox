@@ -12,6 +12,7 @@ export interface Session {
   instanceName: string;
   logoUrl: string | null;
   faviconUrl: string | null;
+  accentColor: string;
   version: string;
   storageMode: 'text' | 'r2';
   remoteImages: 'block' | 'allow';
